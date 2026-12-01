@@ -23,7 +23,9 @@ Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: tru
    le téléchargement des voix : le dire clairement dans le résumé final (réglage à faire : claude.ai/code → environnement → Accès réseau → Personnalisé
    → ajouter `elevenlabsusercontent.com`), envoyer les scripts écrits à l'étape 3, et s'arrêter sans rien programmer.
 6. Date de référence : `mcp__claude_ai__current_time`. Le lot à produire va du **dimanche suivant** au samedi (dossier `lot_AAAA-MM-JJ`, JJ = le dimanche).
-   S'il existe déjà un dossier pour ce dimanche avec les 7 `N.mp4`, ne pas refaire ce qui existe (voir « Reprise » plus bas).
+   S'il existe déjà un dossier pour ce dimanche (par exemple `lot_2026-12-06`, écrit à la main pour la première semaine), **ne pas écrire de nouveau lot cette semaine** :
+   faire seulement l'étape 1 (bilan, écrit dans `bilan.md` de ce dossier), terminer les éventuelles étapes manquantes de ce lot (voix, rendu, programmation : voir « Reprise »),
+   vérifier que ses 7 publications sont bien programmées (étape 5.4), puis envoyer le résumé. Le premier lot produit entièrement par la routine est celui du dimanche 13 décembre 2026.
 
 ## 1. Bilan de la semaine
 - Lister les publications TikTok des 14 derniers jours (`getScheduledPosts`, brandId 8448287, params : brandId, fromDate, toDate, timezone, extendedRange).
