@@ -48,7 +48,10 @@ Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: tru
 - Noter dans `bilan.md` une section « Inspirations » : 3 à 5 idées, d'où elles viennent (source) et pourquoi elles pourraient marcher sur ce compte.
 
 ## 2. Choix et écriture des 7 vidéos (`lot_AAAA-MM-JJ/lot.py` + `plan.md`)
+Objectif du compte (voir `consignes.md`) : une vidéo à 100 000 vues avant le 31/12/2026. Chaque semaine, dire dans `bilan.md` où l'on en est (meilleure vidéo, écart avec l'objectif) et ce qui change pour s'en rapprocher.
 Règles de décision :
+- Si une vidéo a fait plus de 3 fois la médiane des autres dans ses 48 premières heures, c'est un signal : consacrer 2 à 3 des 7 vidéos à la décliner (même accroche et même mécanique, autre chiffre ou autre angle ; « partie 2 »).
+- Finir chaque script par une phrase qui relance la lecture (boucle avec l'accroche du début) : le but est de faire revoir la vidéo.
 - 4 vidéos sur le sujet et le type d'accroche qui marchent le mieux, 2 variantes d'un test A/B (même sujet, accroche différente, ou même accroche, rythme différent), 1 vidéo exploratoire (sujet nouveau).
 - Garder au moins 2 vidéos « argent » et 2 « motivation » tant que le bilan ne montre pas un écart net. Ne jamais reprendre un titre déjà présent dans `stats/history.csv`.
 - Créneaux : mettre le meilleur créneau du bilan (par défaut 18 h ; 20 h 30 pour 2 vidéos de test), heure de publication dans le champ `when`.
