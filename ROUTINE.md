@@ -1,9 +1,12 @@
 # Routine hebdomadaire TikTok (tâche automatique du samedi)
 
-Objectif : chaque samedi, sans intervention de l'utilisateur : (1) bilan des statistiques de la semaine, (2) choix des 7 vidéos
-de la semaine suivante d'après ce bilan, (3) voix générées sur ElevenLabs, (4) vidéos rendues, (5) vidéos programmées sur
-Metricool (une par jour, du dimanche au samedi). L'utilisateur a explicitement demandé que la publication soit automatique :
-aucune validation n'est à demander. Il lit seulement le résumé final. Répondre en français, court.
+Objectif : chaque samedi : (1) bilan des statistiques de la semaine, (2) recherche d'inspirations, (3) choix des 7 vidéos de la semaine
+suivante, (4) voix générées sur ElevenLabs, (5) vidéos rendues, (6) vidéos programmées sur Metricool (une par jour, du dimanche au samedi).
+L'utilisateur a demandé que tout soit automatique (aucune validation bloquante) **mais il veut rester dans la boucle** pour l'analyse
+et les idées de vidéos : l'analyse et le choix des sujets sont un vrai travail de réflexion (pas un calcul mécanique), le résumé lui
+explique les décisions et leurs raisons, et il garde la main jusqu'au dimanche 18 h (première publication) : s'il répond avec des changements,
+on modifie ou supprime les publications programmées. Ses consignes permanentes et ses idées sont dans `consignes.md` : à lire en premier et à respecter.
+Répondre en français, court.
 
 Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: true`. Voix : ElevenLabs **Roger**
 (voice_id CwhRBWXzGAHq8TQ4Fs17), modèle `eleven_v4`. Les crédits ElevenLabs appartiennent à l'utilisateur (≈ 410 crédits par vidéo).
@@ -33,6 +36,13 @@ Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: tru
   par **type de carte dominant**. Critère principal : temps moyen de visionnage rapporté à la durée, puis % vues en entier, puis taux de likes, puis vues.
   Avec 7 vidéos, ne conclure que sur des écarts nets (≥ 30 %) ; sinon écrire « pas de différence nette » et continuer le test. Tenir compte de l'historique entier du CSV.
 - Écrire le bilan dans `lot_AAAA-MM-JJ/bilan.md` (10 lignes maximum : ce qui marche, ce qui ne marche pas, décisions pour la semaine suivante).
+
+## 1 bis. Inspirations (recherche web)
+- Lire `consignes.md` (idées et consignes de l'utilisateur) : ses idées passent avant toute autre.
+- Faire 3 à 6 recherches web (`WebSearch`) : formats, accroches et sujets qui performent en ce moment sur TikTok francophone dans les niches motivation/discipline et
+  argent/budget (animations de chiffres, « calcul qui fait réfléchir », mythes à casser, règles simples). Ne retenir que des idées dont le contenu est vérifiable ; ne jamais copier
+  la vidéo, le texte ou la voix d'un autre créateur, seulement le principe (angle, structure, rythme).
+- Noter dans `bilan.md` une section « Inspirations » : 3 à 5 idées, d'où elles viennent (source) et pourquoi elles pourraient marcher sur ce compte.
 
 ## 2. Choix et écriture des 7 vidéos (`lot_AAAA-MM-JJ/lot.py` + `plan.md`)
 Règles de décision :
@@ -76,7 +86,8 @@ Ne jamais modifier `engine/` sans nécessité ; si un défaut d'affichage néces
 5. Vérifier aussi `getBrandSettings` : le compte TikTok connecté doit être celui de @LeRatDesBois. Si un autre compte apparaît (ex. @rexonaa18), le signaler en tête du résumé.
 
 ## 6. Résumé final (message à l'utilisateur, 8 lignes max, en français)
-Bilan en 2 phrases (ce qui marche / ne marche pas), titres et horaires des 7 vidéos programmées, nombre de crédits ElevenLabs utilisés, éventuels problèmes. Envoyer aussi
+Bilan en 2 phrases (ce qui marche / ne marche pas), les idées d'inspiration retenues et pourquoi, titres et horaires des 7 vidéos programmées, nombre de crédits ElevenLabs utilisés,
+éventuels problèmes. Terminer par : « Tu peux changer n'importe quel sujet jusqu'à dimanche 18 h : dis-moi lequel. » Envoyer aussi
 une notification (`PushNotification`, 1 ligne) si l'outil existe.
 
 ## Reprise après incident
