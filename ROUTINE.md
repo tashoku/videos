@@ -28,11 +28,12 @@ Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: tru
 ## 1. Bilan de la semaine
 - Lister les publications TikTok des 14 derniers jours (`getScheduledPosts`, brandId 8448287, params : brandId, fromDate, toDate, timezone, extendedRange).
   Ne retenir que celles publiées il y a plus de 24 h.
-- Pour chacune, récupérer via `getAnalyticsAvailableMetrics` / `getAnalyticsDataByMetrics` (réseau tiktok, connecteur posts) : vues, likes, commentaires,
-  partages, temps moyen de visionnage, % qui regardent en entier (si disponibles). À défaut, ce que Metricool fournit.
+- Pour chacune, récupérer avec `getAnalyticsDataByMetrics` (réseau tiktok, champs vidéos : TKPO02 date, TKPO05 description, TKPO07 vues, TKPO08 j'aime,
+  TKPO09 commentaires, TKPO10 partages, TKPO11 portée, TKPO13 taux de visionnage complet, TKPO15 durée moyenne de visionnage, TKPO16 vues « Pour toi »).
+  Si TKPO13 ou TKPO15 sont vides, le dire et se baser sur vues, j'aime, partages. Faire d'abord `getAnalyticsAvailableMetrics` si un code ne répond pas.
 - Ajouter une ligne par vidéo dans `stats/history.csv` (ne pas dupliquer une vidéo déjà présente : mettre à jour sa ligne). Les champs `sujet`, `hook`, `heure`
   viennent du `lot.py` de la vidéo.
-- Analyser : par **sujet** (motivation / argent), par **type d'accroche** (`et-si`, `combien`, `reproche`, `chiffre-choc`, `ordre`, `liste`), par **créneau** (18 h / 20 h 30),
+- Analyser : par **sujet** (motivation / argent), par **type d'accroche** (`et-si`, `combien`, `reproche`, `question`, `question-chiffre`, `chiffre-choc`, `affirmation`, `dilemme`, `liste`), par **créneau** (18 h / 20 h 30),
   par **type de carte dominant**. Critère principal : temps moyen de visionnage rapporté à la durée, puis % vues en entier, puis taux de likes, puis vues.
   Avec 7 vidéos, ne conclure que sur des écarts nets (≥ 30 %) ; sinon écrire « pas de différence nette » et continuer le test. Tenir compte de l'historique entier du CSV.
 - Écrire le bilan dans `lot_AAAA-MM-JJ/bilan.md` (10 lignes maximum : ce qui marche, ce qui ne marche pas, décisions pour la semaine suivante).

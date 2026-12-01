@@ -1,4 +1,8 @@
 date_pub,heure,titre,sujet,hook,duree_s,vues,likes,commentaires,partages,temps_moyen_s,pct_regarde_en_entier,remarques
-2026-11-29,,Motivation (video 1),motivation,,30,832,27,,,,,"stagne apres ~830 vues ; voix de synthese ajoutee ensuite"
+2026-11-29,00:00,La motivation te ment,motivation,affirmation,30,832,27,,,,,"stagne apres ~830 vues ; publiee vers minuit"
 2026-11-30,09:03,3 astuces argent,argent,liste,30,225,,,,,,"stagne a ~225 vues ; publiee le matin"
-2026-12-01,18:00,Le cafe,argent,,30,388,21,,,,7,"mesure a 1h30 : 5,4 % de likes, 5 % regardent en entier, 7 s de visionnage moyen, 45 min au total ; accroche et rythme = points faibles"
+2026-12-01,18:00,Cafe a 5 euros par jour,argent,question-chiffre,30,388,21,,,7,5,"mesure a 1h30 : 5.4 % de likes, 5 % regardent en entier, 7 s de visionnage moyen, 45 min au total ; accroche et rythme = points faibles"
+2026-12-02,20:30,1 million ou 1 centime double,argent,dilemme,30,,,,,,,"programmee ; ancien format (animation ecrite a la main, voix posee apres)"
+2026-12-03,18:00,Tu repousses toujours tout,motivation,question,30,,,,,,,"programmee ; ancien format"
+2026-12-04,18:00,Regle 50/30/20,argent,question,30,,,,,,,"programmee ; ancien format"
+2026-12-05,20:30,4 heures par jour sur ton telephone,motivation,chiffre-choc,30,,,,,,,"programmee ; ancien format"
