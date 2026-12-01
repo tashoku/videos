@@ -1,0 +1,83 @@
+# Routine hebdomadaire TikTok (tâche automatique du samedi)
+
+Objectif : chaque samedi, sans intervention de l'utilisateur : (1) bilan des statistiques de la semaine, (2) choix des 7 vidéos
+de la semaine suivante d'après ce bilan, (3) voix générées sur ElevenLabs, (4) vidéos rendues, (5) vidéos programmées sur
+Metricool (une par jour, du dimanche au samedi). L'utilisateur a explicitement demandé que la publication soit automatique :
+aucune validation n'est à demander. Il lit seulement le résumé final. Répondre en français, court.
+
+Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: true`. Voix : ElevenLabs **Roger**
+(voice_id CwhRBWXzGAHq8TQ4Fs17), modèle `eleven_v4`. Les crédits ElevenLabs appartiennent à l'utilisateur (≈ 410 crédits par vidéo).
+
+## 0. Préparation de la session
+1. Dépôt : `mcp__claude-code-remote__add_repo` (owner `tashoku`, repo `videos`, access `push`), cloner comme indiqué, puis `register_repo_root`.
+2. `bash engine/setup.sh` (installe les dépendances et télécharge le modèle de reconnaissance vocale depuis GitHub).
+3. Charger les schémas des outils avec ToolSearch : Metricool (`getScheduledPosts`, `getAnalyticsAvailableMetrics`,
+   `getAnalyticsDataByMetrics`, `createScheduledPost`, `getBrandSettings`) et ElevenLabs (`creative_list_voices`,
+   `creative_generate_speech`, `creative_get_generations`).
+4. Test réseau : `curl -sI https://elevenlabsusercontent.com` ne doit pas répondre « 403 … agent proxy ». Si c'est le cas, l'environnement n'autorise pas
+   le téléchargement des voix : le dire clairement dans le résumé final (réglage à faire : claude.ai/code → environnement → Accès réseau → Personnalisé
+   → ajouter `elevenlabsusercontent.com`), envoyer les scripts écrits à l'étape 3, et s'arrêter sans rien programmer.
+5. Date de référence : `mcp__claude_ai__current_time`. Le lot à produire va du **dimanche suivant** au samedi (dossier `lot_AAAA-MM-JJ`, JJ = le dimanche).
+   S'il existe déjà un dossier pour ce dimanche avec les 7 `N.mp4`, ne pas refaire ce qui existe (voir « Reprise » plus bas).
+
+## 1. Bilan de la semaine
+- Lister les publications TikTok des 14 derniers jours (`getScheduledPosts`, brandId 8448287, params : brandId, fromDate, toDate, timezone, extendedRange).
+  Ne retenir que celles publiées il y a plus de 24 h.
+- Pour chacune, récupérer via `getAnalyticsAvailableMetrics` / `getAnalyticsDataByMetrics` (réseau tiktok, connecteur posts) : vues, likes, commentaires,
+  partages, temps moyen de visionnage, % qui regardent en entier (si disponibles). À défaut, ce que Metricool fournit.
+- Ajouter une ligne par vidéo dans `stats/history.csv` (ne pas dupliquer une vidéo déjà présente : mettre à jour sa ligne). Les champs `sujet`, `hook`, `heure`
+  viennent du `lot.py` de la vidéo.
+- Analyser : par **sujet** (motivation / argent), par **type d'accroche** (`et-si`, `combien`, `reproche`, `chiffre-choc`, `ordre`, `liste`), par **créneau** (18 h / 20 h 30),
+  par **type de carte dominant**. Critère principal : temps moyen de visionnage rapporté à la durée, puis % vues en entier, puis taux de likes, puis vues.
+  Avec 7 vidéos, ne conclure que sur des écarts nets (≥ 30 %) ; sinon écrire « pas de différence nette » et continuer le test. Tenir compte de l'historique entier du CSV.
+- Écrire le bilan dans `lot_AAAA-MM-JJ/bilan.md` (10 lignes maximum : ce qui marche, ce qui ne marche pas, décisions pour la semaine suivante).
+
+## 2. Choix et écriture des 7 vidéos (`lot_AAAA-MM-JJ/lot.py` + `plan.md`)
+Règles de décision :
+- 4 vidéos sur le sujet et le type d'accroche qui marchent le mieux, 2 variantes d'un test A/B (même sujet, accroche différente, ou même accroche, rythme différent), 1 vidéo exploratoire (sujet nouveau).
+- Garder au moins 2 vidéos « argent » et 2 « motivation » tant que le bilan ne montre pas un écart net. Ne jamais reprendre un titre déjà présent dans `stats/history.csv`.
+- Créneaux : mettre le meilleur créneau du bilan (par défaut 18 h ; 20 h 30 pour 2 vidéos de test), heure de publication dans le champ `when`.
+- Le point faible constaté : le temps de visionnage moyen (≈ 7 s). Donc accroche dès l'image 1, phrases courtes, un changement visuel toutes les 2 à 3 s, pas de phrase d'introduction.
+
+Format d'un script : voir `CARDS.md`. 11 à 12 phrases, 55 à 70 mots, nombres en toutes lettres dans le texte lu.
+
+Règles de fond (obligatoires) :
+- Contenu factuel : toute statistique ou étude citée doit être vérifiée par une recherche web (WebSearch) et mentionnée en `foot=` (« Étude UCL, 2009 »). Pas de chiffre inventé.
+- Vidéos « argent » : calculs simples et pédagogiques uniquement, aucun produit financier, aucune promesse de rendement, aucun conseil d'investissement. Mention `foot=` à l'écran
+  sur la carte finale (« Conseils généraux, pas un avis financier ») **et** dans la légende (« — Conseils généraux, pas un avis financier. »).
+- Légende : une accroche + 4 à 5 hashtags, jamais de mention d'ElevenLabs. Pas de sujet politique, médical ou sensible.
+- Écrire `plan.md` (tableau : n°, jour, heure, titre, légende ; puis les 7 scripts, une phrase par ligne).
+
+Avant de continuer : générer un aperçu par vidéo (`python3 engine/gen.py lot_X/lot.py N --sheet /tmp/sN.png cards`) et **regarder les images** (Read) :
+texte qui déborde du cadre, chevauchement, carte vide. Corriger le `lot.py` puis recommencer jusqu'à ce que tout soit lisible.
+
+## 3. Voix ElevenLabs (une génération par vidéo)
+- Texte envoyé : les phrases du script, **une ligne vide entre chaque phrase**, exactement comme dans `lot.py`. Voix Roger, `eleven_v4`, une seule prise
+  (`generations_count` par défaut). **Ne jamais relancer un appel de génération** (cela coûte des crédits) ; ne pas attendre en boucle : appeler `creative_get_generations` une fois la génération terminée.
+- Télécharger l'audio (`full_res_url`) avec `curl -sL -o /tmp/voix_N.mp3 "<url>"`, puis vérifier : `ffprobe` durée entre 15 et 32 s. Si la durée est hors limites ou si le téléchargement échoue,
+  ne pas regénérer à l'aveugle : réécrire/raccourcir le script seulement si c'est le texte qui est en cause, et le signaler dans le résumé.
+- Générer les 7 voix l'une après l'autre ; rendre chaque vidéo dès que sa voix est téléchargée.
+
+## 4. Rendu
+`python3 engine/gen.py lot_AAAA-MM-JJ/lot.py N /tmp/voix_N.mp3` → écrit `lot_AAAA-MM-JJ/N.mp4` (1080×1920, 30 i/s, environ 20 à 25 s, −14 LUFS). ≈ 1 min 30 par vidéo.
+Contrôle : le script affiche « alignement : coût moyen X ». Un coût moyen > 0,6 signifie une voix mal alignée (phrase manquante ou répétée) : regarder 2 ou 3 images
+de la vidéo (`ffmpeg -ss T -i N.mp4 -frames:v 1 f.png`, puis Read) et vérifier que les cartes correspondent à ce qui est dit ; sinon corriger le texte du `lot.py` et recommencer **sans** nouvelle voix.
+Ne jamais modifier `engine/` sans nécessité ; si un défaut d'affichage nécessite un correctif de `cards.py`, le faire, le tester avec `--sheet` et le committer.
+
+## 5. Mise en ligne et programmation
+1. `git add lot_AAAA-MM-JJ stats && git commit && git push origin main` (message de commit terminé par les lignes d'attribution demandées par la session).
+2. Attendre que `https://raw.githubusercontent.com/tashoku/videos/main/lot_AAAA-MM-JJ/N.mp4` réponde 200 (`curl -sI`).
+3. Pour chaque vidéo : `createScheduledPost` sur TikTok, brandId 8448287, à l'heure `when` (Europe/Paris), média = URL raw ci-dessus, texte = `caption`,
+   `tiktokData.isAigc = true`. Pour les autres paramètres TikTok (confidentialité, interactions…), **copier ceux de la dernière publication TikTok programmée** (`getScheduledPosts`).
+4. Vérifier avec `getScheduledPosts` (du dimanche au samedi) que les 7 publications existent, aux bons horaires, avec la bonne légende. Ne pas créer de doublon : si une publication existe déjà
+   à ce créneau avec la même légende, la laisser.
+5. Vérifier aussi `getBrandSettings` : le compte TikTok connecté doit être celui de @LeRatDesBois. Si un autre compte apparaît (ex. @rexonaa18), le signaler en tête du résumé.
+
+## 6. Résumé final (message à l'utilisateur, 8 lignes max, en français)
+Bilan en 2 phrases (ce qui marche / ne marche pas), titres et horaires des 7 vidéos programmées, nombre de crédits ElevenLabs utilisés, éventuels problèmes. Envoyer aussi
+une notification (`PushNotification`, 1 ligne) si l'outil existe.
+
+## Reprise après incident
+Un incident ne doit jamais coûter deux fois des crédits : avant de générer une voix, vérifier dans `lot_AAAA-MM-JJ/` si `N.mp4` existe (alors ne rien refaire pour N), et regarder
+`creative_get_generations` pour retrouver une génération déjà faite avec le même texte (la réutiliser plutôt que d'en lancer une nouvelle). Si une étape échoue définitivement, finir ce qui peut l'être,
+et écrire dans le résumé exactement ce qui reste à faire.

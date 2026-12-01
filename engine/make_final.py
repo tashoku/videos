@@ -1,13 +1,12 @@
 """Usage : python3 make_final.py v1 voix.mp3 [sortie.mp4]
 Decoupe la voix ElevenLabs en phrases, les cale sur la timeline de la video, mixe avec la musique
 (sans distorsion), regle le niveau a -14 LUFS et ecrit la video finale."""
-import importlib, itertools, math, subprocess, sys
+import importlib, itertools, math, os, subprocess, sys
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, lfilter
 
-sys.path.insert(0, "/home/claude")
-sys.path.insert(0, "/home/claude/nv")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from finalize import finalize
 
 SR = 44100

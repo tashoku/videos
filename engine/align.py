@@ -5,12 +5,24 @@ import difflib, re, unicodedata
 import numpy as np
 
 MD = "/tmp/asr/sherpa-onnx-whisper-base"
+URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2"
 _rec = None
+
+
+def ensure_model():
+    """Telecharge le modele Whisper (depuis GitHub) s'il est absent."""
+    import os, subprocess
+    if os.path.exists(f"{MD}/base-tokens.txt"):
+        return
+    os.makedirs("/tmp/asr", exist_ok=True)
+    subprocess.run(["curl", "-sL", "-o", "/tmp/asr/base.tar.bz2", URL], check=True)
+    subprocess.run(["tar", "-xjf", "/tmp/asr/base.tar.bz2", "-C", "/tmp/asr"], check=True)
 
 
 def _recognizer():
     global _rec
     if _rec is None:
+        ensure_model()
         import sherpa_onnx
         _rec = sherpa_onnx.OfflineRecognizer.from_whisper(
             encoder=f"{MD}/base-encoder.int8.onnx", decoder=f"{MD}/base-decoder.int8.onnx",

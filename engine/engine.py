@@ -4,8 +4,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from multiprocessing import Pool
 
 W, H, FPS, DUR = 1080, 1920, 30, 30.0
-ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
-POP = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+_FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+ANTON = os.path.join(_FD, "Anton-Regular.ttf")
+POP = os.path.join(_FD, "Poppins-Bold.ttf")
 WHITE = (240, 244, 250)
 GREY = (150, 160, 185)
 AXIS = (48, 58, 86)
@@ -258,7 +259,7 @@ def frame(t):
     start_of_scene = None
     for t0, t1, fn in S["scenes"]:
         if t0 <= t < t1:
-            G_ALPHA = 1.0 if t1 > DUR else clamp((t1 - t) / 0.16)
+            G_ALPHA = 1.0 if t1 > DUR else clamp((t1 - t) / S.get("fade", 0.16))
             fn(d, t)
             start_of_scene = t0
             break
