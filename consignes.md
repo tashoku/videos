@@ -16,4 +16,4 @@
 - (aucune pour l'instant)
 
 ## Programmation (décision du 1er décembre 2026)
-Les publications sont programmées sur **Buffer** (chaîne TikTok rexonaa18, mode automatique, 10 à la fois). Metricool ne sert plus à programmer.
+Les publications sont programmées sur **Buffer** (chaîne TikTok rexonaa18, mode automatique, 10 à la fois). Tout se fait sur Buffer.
