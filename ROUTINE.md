@@ -28,7 +28,7 @@ Compte : Buffer, organisation `6b0f256c729b6a8a9edf773c`, chaîne TikTok **rexon
    vérifier que ses 7 publications sont bien programmées (étape 5.6, lot déjà programmé avant la bascule), puis envoyer le résumé. Le premier lot produit entièrement par la routine est celui du dimanche 13 décembre 2026.
 
 ## 1. Bilan de la semaine
-- Lister les publications TikTok envoyées depuis 14 jours avec Buffer : `list_posts` (organisation `6b0f256c729b6a8a9edf773c`, `channelIds` [`6b0f25e88541f09ecb0eea3c`], `status` [`sent`], `includeMetrics: true`, tri `dueAt` décroissant). Buffer reprend aussi les vidéos publiées via Metricool. Ne retenir que celles publiées il y a plus de 24 h.
+- Lister les publications TikTok envoyées depuis 14 jours avec Buffer : `list_posts` (organisation `6b0f256c729b6a8a9edf773c`, `channelIds` [`6b0f25e88541f09ecb0eea3c`], `status` [`sent`], `includeMetrics: true`, tri `dueAt` décroissant). Buffer reprend aussi les vidéos publiées avant la bascule. Ne retenir que celles publiées il y a plus de 24 h.
 - Métriques fournies par Buffer pour chaque vidéo : `views` (vues), `reactions` (j'aime), `comments`, `shares`, `reach` (portée), `averageTimeWatched` (durée moyenne de visionnage, en s), `totalTimeWatched`, `engagementRate`. Le **% regardé en entier n'existe pas** dans Buffer : le remplacer par `averageTimeWatched / durée de la vidéo` (laisser la colonne `pct_regarde_en_entier` vide et écrire le ratio dans `remarques`). Plan gratuit : historique des statistiques limité à 31 jours, donc toujours recopier les chiffres dans `stats/history.csv`.
 - Ajouter une ligne par vidéo dans `stats/history.csv` (ne pas dupliquer une vidéo déjà présente : mettre à jour sa ligne). Les champs `sujet`, `hook`, `heure`
   viennent du `lot.py` de la vidéo.
