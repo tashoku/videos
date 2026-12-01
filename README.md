@@ -1,6 +1,6 @@
 # Vidéos TikTok (animations néon 30 s + voix ElevenLabs)
 
-- `ROUTINE.md` : la routine hebdomadaire automatique (bilan → scripts → voix → rendu → programmation Metricool).
+- `ROUTINE.md` : la routine hebdomadaire automatique (bilan → scripts → voix → rendu → programmation Buffer).
 - `CARDS.md` : comment écrire un lot de 7 vidéos (catalogue des cartes d'animation).
 - `engine/` : le moteur (rendu image, musique, alignement de la voix par reconnaissance vocale, mixage −14 LUFS). `engine/setup.sh` prépare une session vide.
   `engine/v1.py` à `v5.py` et `make_final.py` : anciennes vidéos (v1 à v5, déjà publiées).

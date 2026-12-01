@@ -1,22 +1,22 @@
 # Routine hebdomadaire TikTok (tâche automatique du samedi)
 
 Objectif : chaque samedi : (1) bilan des statistiques de la semaine, (2) recherche d'inspirations, (3) choix des 7 vidéos de la semaine
-suivante, (4) voix générées sur ElevenLabs, (5) vidéos rendues, (6) vidéos programmées sur Metricool (une par jour, du dimanche au samedi).
+suivante, (4) voix générées sur ElevenLabs, (5) vidéos rendues, (6) vidéos programmées sur **Buffer** (une par jour, du dimanche au samedi). Depuis le 1er décembre 2026 l'utilisateur ne veut plus que Metricool serve à programmer.
 L'utilisateur a demandé que tout soit automatique (aucune validation bloquante) **mais il veut rester dans la boucle** pour l'analyse
 et les idées de vidéos : l'analyse et le choix des sujets sont un vrai travail de réflexion (pas un calcul mécanique), le résumé lui
 explique les décisions et leurs raisons, et il garde la main jusqu'au dimanche 18 h (première publication) : s'il répond avec des changements,
 on modifie ou supprime les publications programmées. Ses consignes permanentes et ses idées sont dans `consignes.md` : à lire en premier et à respecter.
 Répondre en français, court.
 
-Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: true`. Voix : ElevenLabs **Roger**
+Compte : Buffer, organisation `6b0f256c729b6a8a9edf773c`, chaîne TikTok **rexonaa18** (`channelId` `6b0f25e88541f09ecb0eea3c`, même compte que LeRatDesBois), fuseau Europe/Paris, `schedulingType: automatic` (jamais `notification`), `metadata.tiktok.isAiGenerated: true`. Plan gratuit : 10 publications programmées à la fois au maximum (un créneau se libère à la publication). Metricool n'est plus utilisé pour programmer : les publications déjà programmées dessus jusqu'au 12 décembre partent toutes seules, ne pas les reprogrammer sur Buffer. Voix : ElevenLabs **Roger**
 (voice_id CwhRBWXzGAHq8TQ4Fs17), modèle `eleven_v4`. Les crédits ElevenLabs appartiennent à l'utilisateur (≈ 410 crédits par vidéo).
 
 ## 0. Préparation de la session
 1. Dépôt : `mcp__claude-code-remote__add_repo` (owner `tashoku`, repo `videos`, access `push`), cloner comme indiqué, puis `register_repo_root`.
 2. `bash engine/setup.sh` (installe les dépendances et télécharge le modèle de reconnaissance vocale depuis GitHub).
-3. Charger les schémas des outils avec ToolSearch : Metricool (`getScheduledPosts`, `getAnalyticsAvailableMetrics`,
-   `getAnalyticsDataByMetrics`, `createScheduledPost`, `getBrandSettings`) et ElevenLabs (`creative_list_voices`,
+3. Charger les schémas des outils avec ToolSearch : Buffer (`get_account`, `list_channels`, `list_posts`, `create_post`, `edit_post`, `delete_post`, `get_aggregated_post_metrics`) et ElevenLabs (`creative_list_voices`,
    `creative_generate_speech`, `creative_get_generations`).
+   **Si les outils Buffer sont introuvables dans cette session** (connecteur non rattaché à la tâche programmée), ne programme rien sur Metricool : fais le bilan, les scripts, les voix et le rendu, pousse le lot, puis dis en tête du résumé que le connecteur Buffer doit être ajouté à la tâche (réglages de la tâche programmée), avec la liste des vidéos à programmer.
 4. Crédits ElevenLabs : `mcp__ElevenLabs__account_get_usage` (via ToolSearch). Il faut environ 410 crédits par vidéo. S'il n'y en a pas assez pour 7 vidéos, produire seulement
    celles qui sont couvertes (les premières du lot) et dire dans le résumé que le solde est insuffisant, sans jamais payer ni recharger quoi que ce soit.
 5. Test réseau : `curl -sI https://elevenlabsusercontent.com` ne doit pas répondre « 403 … agent proxy ». Si c'est le cas, l'environnement n'autorise pas
@@ -25,14 +25,11 @@ Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: tru
 6. Date de référence : `mcp__claude_ai__current_time`. Le lot à produire va du **dimanche suivant** au samedi (dossier `lot_AAAA-MM-JJ`, JJ = le dimanche).
    S'il existe déjà un dossier pour ce dimanche (par exemple `lot_2026-12-06`, écrit à la main pour la première semaine), **ne pas écrire de nouveau lot cette semaine** :
    faire seulement l'étape 1 (bilan, écrit dans `bilan.md` de ce dossier), terminer les éventuelles étapes manquantes de ce lot (voix, rendu, programmation : voir « Reprise »),
-   vérifier que ses 7 publications sont bien programmées (étape 5.4), puis envoyer le résumé. Le premier lot produit entièrement par la routine est celui du dimanche 13 décembre 2026.
+   vérifier que ses 7 publications sont bien programmées (étape 5.6, lot déjà sur Metricool), puis envoyer le résumé. Le premier lot produit entièrement par la routine est celui du dimanche 13 décembre 2026.
 
 ## 1. Bilan de la semaine
-- Lister les publications TikTok des 14 derniers jours (`getScheduledPosts`, brandId 8448287, params : brandId, fromDate, toDate, timezone, extendedRange).
-  Ne retenir que celles publiées il y a plus de 24 h.
-- Pour chacune, récupérer avec `getAnalyticsDataByMetrics` (réseau tiktok, champs vidéos : TKPO02 date, TKPO05 description, TKPO07 vues, TKPO08 j'aime,
-  TKPO09 commentaires, TKPO10 partages, TKPO11 portée, TKPO13 taux de visionnage complet, TKPO15 durée moyenne de visionnage, TKPO16 vues « Pour toi »).
-  Si TKPO13 ou TKPO15 sont vides, le dire et se baser sur vues, j'aime, partages. Faire d'abord `getAnalyticsAvailableMetrics` si un code ne répond pas.
+- Lister les publications TikTok envoyées depuis 14 jours avec Buffer : `list_posts` (organisation `6b0f256c729b6a8a9edf773c`, `channelIds` [`6b0f25e88541f09ecb0eea3c`], `status` [`sent`], `includeMetrics: true`, tri `dueAt` décroissant). Buffer reprend aussi les vidéos publiées via Metricool. Ne retenir que celles publiées il y a plus de 24 h.
+- Métriques fournies par Buffer pour chaque vidéo : `views` (vues), `reactions` (j'aime), `comments`, `shares`, `reach` (portée), `averageTimeWatched` (durée moyenne de visionnage, en s), `totalTimeWatched`, `engagementRate`. Le **% regardé en entier n'existe pas** dans Buffer : le remplacer par `averageTimeWatched / durée de la vidéo` (laisser la colonne `pct_regarde_en_entier` vide et écrire le ratio dans `remarques`). Plan gratuit : historique des statistiques limité à 31 jours, donc toujours recopier les chiffres dans `stats/history.csv`.
 - Ajouter une ligne par vidéo dans `stats/history.csv` (ne pas dupliquer une vidéo déjà présente : mettre à jour sa ligne). Les champs `sujet`, `hook`, `heure`
   viennent du `lot.py` de la vidéo.
 - Analyser : par **sujet** (motivation / argent), par **type d'accroche** (`et-si`, `combien`, `reproche`, `question`, `question-chiffre`, `chiffre-choc`, `affirmation`, `dilemme`, `liste`), par **créneau** (18 h / 20 h 30),
@@ -85,11 +82,10 @@ Ne jamais modifier `engine/` sans nécessité ; si un défaut d'affichage néces
 ## 5. Mise en ligne et programmation
 1. `git add lot_AAAA-MM-JJ stats && git commit && git push origin main` (message de commit terminé par les lignes d'attribution demandées par la session).
 2. Attendre que `https://raw.githubusercontent.com/tashoku/videos/main/lot_AAAA-MM-JJ/N.mp4` réponde 200 (`curl -sI`).
-3. Pour chaque vidéo : `createScheduledPost` sur TikTok, brandId 8448287, à l'heure `when` (Europe/Paris), média = URL raw ci-dessus, texte = `caption`,
-   `tiktokData.isAigc = true`. Pour les autres paramètres TikTok (confidentialité, interactions…), **copier ceux de la dernière publication TikTok programmée** (`getScheduledPosts`).
-4. Vérifier avec `getScheduledPosts` (du dimanche au samedi) que les 7 publications existent, aux bons horaires, avec la bonne légende. Ne pas créer de doublon : si une publication existe déjà
-   à ce créneau avec la même légende, la laisser.
-5. Vérifier aussi `getBrandSettings` : le compte TikTok connecté doit être celui de @LeRatDesBois. Si un autre compte apparaît (ex. @rexonaa18), le signaler en tête du résumé.
+3. Pour chaque vidéo : `create_post` (Buffer) avec `channelId` `6b0f25e88541f09ecb0eea3c`, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` = heure `when` en Europe/Paris avec le décalage (+01:00 jusqu'au 28 mars 2027, +02:00 ensuite), `text` = `caption`, `assets` = [{`video`: {`url`: URL raw ci-dessus}}], `metadata.tiktok.isAiGenerated: true`. Avant de commencer, compter les publications déjà programmées (`list_posts`, `status` [`scheduled`]) : le plan gratuit accepte 10 publications programmées à la fois. S'il n'y a pas assez de place pour les 7, programmer celles qui rentrent dans l'ordre et écrire dans le résumé lesquelles restent à programmer (elles le seront quand des créneaux se libéreront). Ne jamais utiliser le mode rappel (`notification`) sans demande de l'utilisateur.
+4. Vérifier avec `list_posts` (`status` [`scheduled`]) que les publications existent, aux bons horaires, avec la bonne légende. Ne pas créer de doublon : si une publication existe déjà à ce créneau avec la même légende, la laisser. Corriger avec `edit_post`, annuler avec `delete_post` seulement si l'utilisateur le demande.
+5. Vérifier avec `list_channels` que la chaîne `rexonaa18` est connectée (`isDisconnected: false`). Sinon, le signaler en tête du résumé (l'utilisateur doit la reconnecter dans Buffer).
+6. Exception pour le lot `lot_2026-12-06` : il est déjà programmé sur Metricool (blogId 8448287). Le vérifier seulement en lecture avec `getScheduledPosts` de Metricool si l'outil est disponible, sans rien y modifier ni reprogrammer sur Buffer.
 
 ## 6. Résumé final (message à l'utilisateur, 8 lignes max, en français)
 Bilan en 2 phrases (ce qui marche / ne marche pas), les idées d'inspiration retenues et pourquoi, titres et horaires des 7 vidéos programmées, nombre de crédits ElevenLabs utilisés,
