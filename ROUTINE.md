@@ -14,10 +14,12 @@ Compte : Metricool blogId **8448287**, fuseau Europe/Paris, TikTok, `isAigc: tru
 3. Charger les schémas des outils avec ToolSearch : Metricool (`getScheduledPosts`, `getAnalyticsAvailableMetrics`,
    `getAnalyticsDataByMetrics`, `createScheduledPost`, `getBrandSettings`) et ElevenLabs (`creative_list_voices`,
    `creative_generate_speech`, `creative_get_generations`).
-4. Test réseau : `curl -sI https://elevenlabsusercontent.com` ne doit pas répondre « 403 … agent proxy ». Si c'est le cas, l'environnement n'autorise pas
+4. Crédits ElevenLabs : `mcp__ElevenLabs__account_get_usage` (via ToolSearch). Il faut environ 410 crédits par vidéo. S'il n'y en a pas assez pour 7 vidéos, produire seulement
+   celles qui sont couvertes (les premières du lot) et dire dans le résumé que le solde est insuffisant, sans jamais payer ni recharger quoi que ce soit.
+5. Test réseau : `curl -sI https://elevenlabsusercontent.com` ne doit pas répondre « 403 … agent proxy ». Si c'est le cas, l'environnement n'autorise pas
    le téléchargement des voix : le dire clairement dans le résumé final (réglage à faire : claude.ai/code → environnement → Accès réseau → Personnalisé
    → ajouter `elevenlabsusercontent.com`), envoyer les scripts écrits à l'étape 3, et s'arrêter sans rien programmer.
-5. Date de référence : `mcp__claude_ai__current_time`. Le lot à produire va du **dimanche suivant** au samedi (dossier `lot_AAAA-MM-JJ`, JJ = le dimanche).
+6. Date de référence : `mcp__claude_ai__current_time`. Le lot à produire va du **dimanche suivant** au samedi (dossier `lot_AAAA-MM-JJ`, JJ = le dimanche).
    S'il existe déjà un dossier pour ce dimanche avec les 7 `N.mp4`, ne pas refaire ce qui existe (voir « Reprise » plus bas).
 
 ## 1. Bilan de la semaine
