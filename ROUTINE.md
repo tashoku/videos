@@ -25,7 +25,7 @@ Compte : Buffer, organisation `6b0f256c729b6a8a9edf773c`, chaîne TikTok **rexon
 6. Date de référence : `mcp__claude_ai__current_time`. Le lot à produire va du **dimanche suivant** au samedi (dossier `lot_AAAA-MM-JJ`, JJ = le dimanche).
    S'il existe déjà un dossier pour ce dimanche (par exemple `lot_2026-12-06`, écrit à la main pour la première semaine), **ne pas écrire de nouveau lot cette semaine** :
    faire seulement l'étape 1 (bilan, écrit dans `bilan.md` de ce dossier), terminer les éventuelles étapes manquantes de ce lot (voix, rendu, programmation : voir « Reprise »),
-   vérifier que ses 7 publications sont bien programmées (étape 5.6, lot déjà programmé avant la bascule), puis envoyer le résumé. Le premier lot produit entièrement par la routine est celui du dimanche 13 décembre 2026.
+   vérifier que ses 7 publications sont bien programmées (étape 5.6, lot déjà programmé avant la bascule), puis envoyer le résumé. Le premier lot produit entièrement par la routine est celui du dimanche 13 décembre 2026. **Attention :** le lot `lot_2026-12-06` a été décalé d'un jour (programmé du lundi 7 au dimanche 13 décembre) ; le 13 décembre porte donc déjà sa dernière vidéo à 20 h 30. Programmer quand même la première vidéo du nouveau lot le 13 à 18 h (deux vidéos ce jour-là), sauf instruction contraire de l'utilisateur.
 
 ## 1. Bilan de la semaine
 - Lister les publications TikTok envoyées depuis 14 jours avec Buffer : `list_posts` (organisation `6b0f256c729b6a8a9edf773c`, `channelIds` [`6b0f25e88541f09ecb0eea3c`], `status` [`sent`], `includeMetrics: true`, tri `dueAt` décroissant). Buffer reprend aussi les vidéos publiées avant la bascule. Ne retenir que celles publiées il y a plus de 24 h.

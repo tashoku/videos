@@ -1,18 +1,20 @@
 # Lot du 6 au 12 décembre 2026 (7 vidéos, une par jour)
 
+**Décalé d'un jour le 2 décembre 2026** (une vidéo d'essai, « Le défi des 52 semaines », a pris le créneau de 18 h le 2/12) : les vidéos ci-dessous sont maintenant programmées du lundi 7 au dimanche 13 décembre, aux mêmes heures. Les dates du tableau sont les dates réelles.
+
 Compte TikTok : LeRatDesBois (Metricool, blogId 8448287, fuseau Europe/Paris, isAigc true).
 Voix : ElevenLabs, voix Roger (id CwhRBWXzGAHq8TQ4Fs17), modèle eleven_v4, une ligne vide entre chaque phrase.
 Nouveau montage à respecter : accroche visuelle dès la première image, silences resserrés entre les phrases (vidéo d'environ 20 à 22 s), changement d'image toutes les 2 à 3 s.
 
 | N° | Date | Heure | Titre | Légende |
 |---|---|---|---|---|
-| 1 | Dim 6/12 | 18h | Le 1 % | Et si tu t'améliorais de 1 % par jour ? 📈 #motivation #discipline #mindset #1pourcent #habitudes (calcul théorique) |
-| 2 | Lun 7/12 | 18h | Les abonnements | Combien te coûtent vraiment tes abonnements ? 💸 #argent #économies #abonnements #budget #astuces — Conseils généraux, pas un avis financier. |
-| 3 | Mar 8/12 | 18h | Lundi | Tu commences toujours lundi ? Fais le calcul 📅 #motivation #procrastination #discipline #mindset #habitudes |
-| 4 | Mer 9/12 | 20h30 | Les 168 heures | Tu n'as jamais le temps ? Regarde ça ⏳ #temps #productivité #mindset #motivation #discipline |
-| 5 | Jeu 10/12 | 18h | Paye-toi en premier | Tu économises ce qu'il reste ? Fais l'inverse 💰 #argent #épargne #budget #financepersonnelle #astuces — Illustration mathématique, pas un avis financier. |
-| 6 | Ven 11/12 | 18h | Les 66 jours | Combien de temps pour créer une habitude ? Pas 21 jours 🧠 #habitudes #discipline #mindset #motivation #psychologie |
-| 7 | Sam 12/12 | 20h30 | La règle des 24 h | Avant d'acheter sur un coup de tête : attends 24 h ⏱️ #argent #économies #budget #astuces #financepersonnelle — Conseils généraux, pas un avis financier. |
+| 1 | Lun 7/12 | 18h | Le 1 % | Et si tu t'améliorais de 1 % par jour ? 📈 #motivation #discipline #mindset #1pourcent #habitudes (calcul théorique) |
+| 2 | Mar 8/12 | 18h | Les abonnements | Combien te coûtent vraiment tes abonnements ? 💸 #argent #économies #abonnements #budget #astuces — Conseils généraux, pas un avis financier. |
+| 3 | Mer 9/12 | 18h | Lundi | Tu commences toujours lundi ? Fais le calcul 📅 #motivation #procrastination #discipline #mindset #habitudes |
+| 4 | Jeu 10/12 | 20h30 | Les 168 heures | Tu n'as jamais le temps ? Regarde ça ⏳ #temps #productivité #mindset #motivation #discipline |
+| 5 | Ven 11/12 | 18h | Paye-toi en premier | Tu économises ce qu'il reste ? Fais l'inverse 💰 #argent #épargne #budget #financepersonnelle #astuces — Illustration mathématique, pas un avis financier. |
+| 6 | Sam 12/12 | 18h | Les 66 jours | Combien de temps pour créer une habitude ? Pas 21 jours 🧠 #habitudes #discipline #mindset #motivation #psychologie |
+| 7 | Dim 13/12 | 20h30 | La règle des 24 h | Avant d'acheter sur un coup de tête : attends 24 h ⏱️ #argent #économies #budget #astuces #financepersonnelle — Conseils généraux, pas un avis financier. |
 
 ## Scripts (une phrase par ligne, à lire avec une pause entre chaque)
 
