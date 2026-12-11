@@ -22,6 +22,7 @@
 
 ## Idées de l'utilisateur (à utiliser en priorité)
 - Lot du lundi 14 au dimanche 20 décembre 2026 : exploration. 7 sujets différents et 7 heures de publication différentes (voir ROUTINE.md, étape 2).
+- Sujets clivants (11/12/2026) : l'utilisateur pense que la politique et les sujets clivants peuvent marcher. Autorisés dans le lot d'exploration (2 sur 7) comme débat à deux camps avec fait vérifié, sans nom de parti ni de personnalité, sans appel à voter ; à rendre permanents seulement si les résultats le justifient.
 - Objectif d'engagement (11/12/2026) : faire monter beaucoup plus le taux de likes, de partages et d'abonnés. Le suivre dans le bilan (likes/vues, partages/vues, commentaires, nouveaux abonnés quand c'est disponible) et proposer chaque semaine un levier à tester.
 
 ## Programmation (décision du 1er décembre 2026)
