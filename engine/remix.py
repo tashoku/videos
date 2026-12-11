@@ -87,10 +87,11 @@ def main():
     print(f"video {n} « {V['title']} » : {total:.2f} s")
     music = passage(track, start, total, 1.0, "/tmp/_remix_music.wav")
     dry = gen.mix_voice(V, x, sr, segs, starts, total, np.zeros_like(music))[:, 0]
-    mix, _ = mix_bands(dry, music, duck_env(dry))
+    g = tuple(float(v) for v in os.environ.get("REMIX_G", "").split(",")) if os.environ.get("REMIX_G") else None
+    mix, _ = mix_bands(dry, music, duck_env(dry), *([g] if g else []))
     mixp = "/tmp/_remix_mix.wav"
     sf.write(mixp, mix, SR, subtype="FLOAT")
-    finalize(mixp, silent, out, target=LUFS)
+    finalize(mixp, silent, out, target=float(os.environ.get("REMIX_LUFS", LUFS)))
     print("VIDEO", out)
 
 
