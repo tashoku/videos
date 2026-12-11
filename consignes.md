@@ -21,7 +21,8 @@
 - Les scripts eux-mêmes vont dans le même sens : phrases courtes, impératif, « tu », conviction.
 
 ## Idées de l'utilisateur (à utiliser en priorité)
-- (aucune pour l'instant)
+- Lot du lundi 14 au dimanche 20 décembre 2026 : exploration. 7 sujets différents et 7 heures de publication différentes (voir ROUTINE.md, étape 2).
+- Objectif d'engagement (11/12/2026) : faire monter beaucoup plus le taux de likes, de partages et d'abonnés. Le suivre dans le bilan (likes/vues, partages/vues, commentaires, nouveaux abonnés quand c'est disponible) et proposer chaque semaine un levier à tester.
 
 ## Programmation (décision du 1er décembre 2026)
 Les publications sont programmées sur **Buffer** (chaîne TikTok rexonaa18, mode automatique, 10 à la fois). Tout se fait sur Buffer.
