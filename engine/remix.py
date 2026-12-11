@@ -17,7 +17,7 @@ import align  # noqa: E402
 from finalize import finalize, run  # noqa: E402
 
 SR = gen.SR
-LUFS = -12.5   # un peu plus fort que -14 : la voix garde son niveau d'origine malgre des graves bien presents
+LUFS = -11.8   # reglage « plus fort » valide par l'utilisateur le 11/12/2026 (voix a ~ -15,5 dB, musique bien presente)
 
 
 def passage(track, start, total, gain, path):
@@ -61,7 +61,7 @@ def bands(x, f1=110, f2=5000):
     return lo, (x - lo - hi).astype(np.float32), hi
 
 
-def mix_bands(dry, music, sm, g=(0.64, 0.24, 0.18), d=(0.20, 0.93, 0.60)):
+def mix_bands(dry, music, sm, g=(0.86, 0.29, 0.24), d=(0.20, 0.93, 0.60)):
     """Graves presque pas baisses sous la voix (le kick reste bien la), mediums fortement baisses (la voix passe),
     aigus un peu baisses (les hi-hats donnent de l'air sans masquer les voyelles)."""
     n = len(dry)
