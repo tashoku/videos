@@ -62,6 +62,7 @@ Règles de décision :
 - 4 vidéos sur le sujet et le type d'accroche qui marchent le mieux, 2 variantes d'un test A/B (même sujet, accroche différente, ou même accroche, rythme différent), 1 vidéo exploratoire (sujet nouveau).
 - Garder au moins 2 vidéos « argent » et 2 « motivation » tant que le bilan ne montre pas un écart net. Ne jamais reprendre un titre déjà présent dans `stats/history.csv`.
 - Créneaux : mettre le meilleur créneau du bilan (par défaut 18 h ; 20 h 30 pour 2 vidéos de test), heure de publication dans le champ `when`.
+- **Ton** (décision de l'utilisateur du 11/12/2026) : « coach énervé mais qui motive », version intermédiaire : ferme et intense, phrases courtes, impératif et « tu », conviction dans chaque phrase ; jamais d'insulte ni de moquerie envers le spectateur. Voir `consignes.md`, section « Ton de la voix ».
 - Le point faible constaté : le temps de visionnage moyen (≈ 7 s). Donc accroche dès l'image 1, phrases courtes, un changement visuel toutes les 2 à 3 s, pas de phrase d'introduction.
 
 Format d'un script : voir `CARDS.md`. 11 à 12 phrases, 55 à 70 mots, nombres en toutes lettres dans le texte lu.
@@ -77,7 +78,7 @@ Avant de continuer : générer un aperçu par vidéo (`python3 engine/gen.py lot
 texte qui déborde du cadre, chevauchement, carte vide. Corriger le `lot.py` puis recommencer jusqu'à ce que tout soit lisible.
 
 ## 3. Voix ElevenLabs (une génération par vidéo)
-- Texte envoyé : les phrases du script, **une ligne vide entre chaque phrase**, exactement comme dans `lot.py`. Voix Roger, `eleven_v4`, une seule prise
+- Texte envoyé : les phrases du script, **mots identiques à `lot.py`**, **une ligne vide entre chaque phrase**, avec le style de voix décrit dans `consignes.md` (section « Ton de la voix » : `[firm]` au début, `[intense]` devant la phrase pivot, `[firm]` devant la dernière phrase, 1 à 3 mots en MAJUSCULES, jamais `[angry]` ni `[shouting]`). Les balises et les majuscules vont seulement dans le texte envoyé à ElevenLabs, jamais dans `lot.py` (l'alignement se fait sur les mots). Voix Roger, `eleven_v4`, une seule prise
   (`generations_count` par défaut). **Ne jamais relancer un appel de génération** (cela coûte des crédits) ; ne pas attendre en boucle : appeler `creative_get_generations` une fois la génération terminée.
 - Télécharger l'audio (`full_res_url`) avec `curl -sL -o /tmp/voix_N.mp3 "<url>"`, puis vérifier : `ffprobe` durée entre 15 et 32 s. Si la durée est hors limites ou si le téléchargement échoue,
   ne pas regénérer à l'aveugle : réécrire/raccourcir le script seulement si c'est le texte qui est en cause, et le signaler dans le résumé.
@@ -87,6 +88,7 @@ texte qui déborde du cadre, chevauchement, carte vide. Corriger le `lot.py` pui
 `python3 engine/render_dax.py lot_AAAA-MM-JJ/lot.py N /tmp/voix_N.mp3` → écrit `lot_AAAA-MM-JJ/N.mp4` (1080×1920, 30 i/s, environ 20 à 25 s, ≈ −12 LUFS) avec la musique de Dax J (extrait de l'étape 0.7).
 Le script rend d'abord la vidéo avec `engine/gen.py` (≈ 1 min 30), puis refait seulement le mixage audio avec l'extrait (≈ 10 s, l'image n'est pas re-rendue) et affiche « AVEC DAX » ou « SANS DAX ».
 « SANS DAX » = la vidéo est gardée avec l'ancienne musique synthétique (extrait absent ou remix en échec) : le signaler dans le résumé. (`python3 engine/gen.py …` seul reste possible pour un rendu sans Dax.)
+Si le script affiche « alignement impossible avec des silences de 0.20 s : on essaie plus court », c'est normal (voix intense, phrases serrées) : il réessaie seul avec des silences plus courts, sans nouvelle voix.
 Contrôle : le script affiche « alignement : coût moyen X ». Un coût moyen > 0,6 signifie une voix mal alignée (phrase manquante ou répétée) : regarder 2 ou 3 images
 de la vidéo (`ffmpeg -ss T -i N.mp4 -frames:v 1 f.png`, puis Read) et vérifier que les cartes correspondent à ce qui est dit ; sinon corriger le texte du `lot.py` et recommencer **sans** nouvelle voix.
 Ne jamais modifier `engine/` sans nécessité ; si un défaut d'affichage nécessite un correctif de `cards.py`, le faire, le tester avec `--sheet` et le committer.

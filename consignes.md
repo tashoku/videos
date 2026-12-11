@@ -14,6 +14,12 @@
 - Les lots vont du lundi au dimanche (depuis le 11/12/2026) ; une seule vidéo par jour.
 - Tout est automatique (voix, rendu, programmation), mais l'utilisateur veut être tenu au courant de l'analyse et des idées retenues.
 
+## Ton de la voix (validé le 11/12/2026)
+- Ton voulu : « coach énervé mais qui motive », en version **intermédiaire** : ferme et intense, sans crier ni insulter. La version très énervée (`[angry]`, `[shouting]`, majuscules en rafale, points d'exclamation) a été testée et jugée trop forte.
+- Recette (ElevenLabs `eleven_v4`, voix Roger, une seule prise) : mots du script inchangés ; `[firm]` devant la première phrase ; `[intense]` devant la phrase pivot (celle qui retourne l'idée, vers la 3e phrase) ; `[firm]` devant la dernière phrase ; 1 à 3 mots clés en MAJUSCULES dans toute la vidéo ; pas de point d'exclamation ; une ligne vide entre les phrases.
+- Exemple (« Paye-toi en premier ») : `[firm] Tu économises ce qu'il reste en fin de mois ?` / `Souvent, il ne reste RIEN.` / `[intense] Fais l'inverse.` / `PAYE-TOI en premier.` / … / `[firm] Une fois. Et c'est fini.`
+- Les scripts eux-mêmes vont dans le même sens : phrases courtes, impératif, « tu », conviction.
+
 ## Idées de l'utilisateur (à utiliser en priorité)
 - (aucune pour l'instant)
 

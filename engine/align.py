@@ -47,6 +47,21 @@ def transcribe(y, sr):
 
 
 def segment_asr(x, sr, texts, min_gap=0.20, verbose=True):
+    """Essaie d'abord le silence minimal habituel (0,20 s) ; si la voix est plus serree (ton intense : phrases collees),
+    recommence avec des silences plus courts, sans jamais regenerer la voix."""
+    err = None
+    for g in (min_gap, 0.14, 0.10, 0.07):
+        if g > min_gap:
+            continue
+        try:
+            return _segment_asr(x, sr, texts, g, verbose)
+        except RuntimeError as e:
+            err = e
+            print(f"  alignement impossible avec des silences de {g:.2f} s : on essaie plus court")
+    raise err
+
+
+def _segment_asr(x, sr, texts, min_gap=0.20, verbose=True):
     hop = int(0.01 * sr)
     n = len(x) // hop
     db = 20 * np.log10(np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(n)]) + 1e-9)
