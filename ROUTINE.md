@@ -53,6 +53,10 @@ puis appeler `RefreshMcpTools` (serveur `Buffer` ; l'outil se charge avec `ToolS
   argent/budget (animations de chiffres, « calcul qui fait réfléchir », mythes à casser, règles simples). Ne retenir que des idées dont le contenu est vérifiable ; ne jamais copier
   la vidéo, le texte ou la voix d'un autre créateur, seulement le principe (angle, structure, rythme).
 - Noter dans `bilan.md` une section « Inspirations » : 3 à 5 idées, d'où elles viennent (source) et pourquoi elles pourraient marcher sur ce compte.
+- **Pour le lot d'exploration du 14 au 20 décembre (demande du 11/12/2026), la recherche web sert à choisir les 7 sujets ET les 7 heures :**
+  1. Sujets : 4 à 6 recherches (`WebSearch`, mode standard) sur ce qui marche en ce moment sur TikTok francophone dans les niches motivation/discipline, argent/budget, productivité, habitudes, mindset, études/travail (thèmes de saison compris : fin d'année, bonnes résolutions, rentrée de janvier, primes et budget de fêtes). Retenir 7 sujets réellement différents les uns des autres, chacun avec une accroche chiffrée ou contradictoire dès la première seconde. Contenu factuel vérifié (voir étape 2).
+  2. Heures : 2 à 3 recherches sur les meilleurs horaires de publication TikTok en France (semaine et week-end), puis croiser avec `mcp__Metricool_Social_Media_Management__getBestTimeToPostByNetwork` (réseau tiktok, blogId 8448287) si l'outil est disponible, et avec les heures déjà testées dans `stats/history.csv` (colonne `heure`) : ne pas reprendre une heure déjà testée plus de 2 fois. Noter dans `plan.md` la source de chaque heure choisie.
+  3. Écrire dans `bilan.md`, section « Exploration 14-20 déc. » : le tableau jour / heure / sujet / pourquoi (source), pour que l'utilisateur voie ce qui est testé.
 
 ## 2. Choix et écriture des 7 vidéos (`lot_AAAA-MM-JJ/lot.py` + `plan.md`)
 Objectif du compte (voir `consignes.md`) : une vidéo à 100 000 vues avant le 31/12/2026. Chaque semaine, dire dans `bilan.md` où l'on en est (meilleure vidéo, écart avec l'objectif) et ce qui change pour s'en rapprocher.
