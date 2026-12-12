@@ -30,3 +30,9 @@
 | Dim 20 | 10:00 | motivation / discipline | Les résolutions | Metricool (10 h le week-end), Buffer (dimanche matin) | avant janvier ([APA](https://www.apa.org/monitor/jan04/solutions)) |
 
 À savoir : une seule vidéo par heure, et heure et sujet changent en même temps. On aura des pistes à retester, pas des conclusions. Les études d'horaires (Buffer, Swello) sont des moyennes générales, pas celles de ce compte. 20 h 30 n'est pas reprise (déjà testée 4 fois).
+
+## Vérification du lot (12/12)
+- 7 publications programmées sur Buffer (lun 18:00, mar 12:00, mer 07:30, jeu 21:30, ven 15:00, sam 16:30, dim 10:00), bonnes légendes, label IA coché, chaîne rexonaa18 connectée.
+- 7 vidéos rendues « AVEC DAX » (21 à 24 s). Images contrôlées ; son non écouté.
+- `upload_asset` refusé par le connecteur Buffer (autorisation manquante). Vidéos attachées avec l'URL raw dans `create_post` (méthode de l'étape 5.3) : ne pas déplacer ces fichiers avant le 20/12.
+- Lot précédent : « Paye-toi en premier » publiée ; « Les 66 jours » (12/12, 18 h) et « La règle des 24 h » (13/12, 18 h) en attente sur Metricool. Rien modifié.
