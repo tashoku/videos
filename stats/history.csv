@@ -1,10 +1,24 @@
 date_pub,heure,titre,sujet,hook,duree_s,vues,likes,commentaires,partages,temps_moyen_s,pct_regarde_en_entier,remarques
-2026-11-29,23:50,La motivation te ment,motivation,affirmation,30,834,27,0,0,9.56,,"Buffer au 5/12 ; temps moyen / duree = 32 % ; portee 810 ; publiee vers minuit"
-2026-11-30,09:03,3 astuces argent,argent,liste,30,227,12,0,0,7.55,,"Buffer au 5/12 ; temps moyen / duree = 25 % ; portee 210 ; publiee le matin"
-2026-12-01,18:00,Cafe a 5 euros par jour,argent,question-chiffre,30,668,44,0,0,7.22,,"Buffer au 5/12 ; temps moyen / duree = 24 % ; portee 646 ; 5 % regardee en entier (mesure a 1h30)"
-2026-12-02,18:00,Le defi des 52 semaines,argent,chiffre-choc,25.2,718,14,0,0,5.72,,"Buffer au 5/12 ; temps moyen / duree = 23 % ; portee 652 ; resultat donne des la 1re seconde ; voix Roger"
-2026-12-02,22:30,35 heures le vrai calcul,travail,question,28.6,734,11,1,0,12.44,,"Buffer au 5/12 ; temps moyen / duree = 43 % ; portee 500 ; contradiction sans donner la reponse + question finale ; voix Roger"
-2026-12-03,20:30,1 million ou 1 centime double,argent,dilemme,30,681,17,0,0,,,"stats Metricool lues le 5/12 (absente de Buffer) ; temps de visionnage non disponible ; ancien format"
-2026-12-04,18:00,Tu repousses toujours tout,motivation,question,30,,,,,,,"publiee (statut Metricool) ; moins de 24 h au 5/12 et absente de Buffer ; ancien format"
-2026-12-05,18:00,Regle 50/30/20,argent,question,30,,,,,,,"en attente sur Metricool au 5/12 ; ancien format"
-2026-12-06,20:30,4 heures par jour sur ton telephone,motivation,chiffre-choc,30,,,,,,,"en attente sur Metricool au 5/12 ; ancien format"
+2026-11-29,23:50,La motivation te ment,motivation,affirmation,30,834,27,0,0,8.62,,Buffer au 12/12 ; temps moyen / duree = 29 % ; portee 810 ; publiee vers minuit
+2026-11-30,09:03,3 astuces argent,argent,liste,30,227,12,0,0,6.63,,Buffer au 12/12 ; temps moyen / duree = 22 % ; portee 211 ; publiee le matin
+2026-12-01,18:00,Cafe a 5 euros par jour,argent,question-chiffre,30,670,45,0,0,6.23,,Buffer au 12/12 ; temps moyen / duree = 21 % ; portee 651
+2026-12-02,18:00,Le defi des 52 semaines,argent,chiffre-choc,25.2,720,14,0,0,5.36,,Buffer au 12/12 ; temps moyen / duree = 21 % ; portee 660 ; resultat donne des la 1re seconde ; voix Roger
+2026-12-02,22:30,35 heures le vrai calcul,travail,question,28.6,737,11,1,0,11.65,,Buffer au 12/12 ; temps moyen / duree = 41 % ; portee 686 ; contradiction sans donner la reponse + question finale ; voix Roger
+2026-12-03,20:30,1 million ou 1 centime double,argent,dilemme,30,685,17,0,0,7.63,,Buffer au 12/12 ; temps moyen / duree = 25 % ; portee 669 ; ancien format
+2026-12-04,18:00,Tu repousses toujours tout,motivation,question,30,772,56,0,2,5.83,,Buffer au 12/12 ; temps moyen / duree = 19 % ; portee 734 ; publiee a 18:11 ; ancien format
+2026-12-05,18:00,Regle 50/30/20,argent,question,30,461,14,1,1,6.33,,Buffer au 12/12 ; temps moyen / duree = 21 % ; portee 433 ; publiee a 18:07 ; ancien format
+2026-12-06,20:30,4 heures par jour sur ton telephone,motivation,chiffre-choc,30,413,20,0,1,5.85,,Buffer au 12/12 ; temps moyen / duree = 20 % ; portee 372 ; ancien format
+2026-12-07,20:04,Le 1 %,motivation,et-si,21.9,591,30,2,1,5.46,,"Buffer au 12/12 ; temps moyen / duree = 25 % ; portee 562 ; prevue 18:00, publiee a 20:04"
+2026-12-08,18:00,Les abonnements,argent,combien,20.8,329,2,0,0,3.07,,Buffer au 12/12 ; temps moyen / duree = 15 % ; portee 318 ; publiee a 18:03
+2026-12-09,18:00,Lundi,motivation,reproche,20.1,641,16,0,0,,,stats Metricool lues le 12/12 (absente de Buffer) ; temps de visionnage non disponible
+2026-12-10,20:30,Les 168 heures,motivation,reproche,22.4,1614,45,1,1,5.22,,Buffer au 12/12 ; temps moyen / duree = 23 % ; portee 232 ; portee a verifier ; record du compte
+2026-12-11,18:00,Paye-toi en premier,argent,reproche,21.2,,,,,,,publiee ; moins de 24 h au 12/12
+2026-12-12,18:00,Les 66 jours,motivation,combien,21.4,,,,,,,en attente sur Metricool au 12/12
+2026-12-13,18:00,La règle des 24 h,argent,reproche,19.0,,,,,,,en attente sur Metricool au 12/12
+2026-12-14,18:00,Noël en heures de travail,argent,combien,22.5,,,,,,,"exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Metricool (18h, pic de semaine) ; video temoin"
+2026-12-15,12:00,Les 23 minutes,productivite,question,21.3,,,,,,,exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Metricool (12h fort en semaine)
+2026-12-16,07:30,Personne ne te regarde,confiance,question,21.3,,,,,,,exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Swello (avant 10h)
+2026-12-17,21:30,SMIC : 24 € de plus,salaire-clivant,chiffre-choc,21.7,,,,,,,exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Buffer (jeudi soir) et Swello (apres 19h)
+2026-12-18,15:00,"Les études, ça sert encore ?",etudes-clivant,dilemme,23.5,,,,,,,exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Swello (vendredi 13h-16h)
+2026-12-19,16:30,Trop tard pour te lancer ?,ambition,reproche,21.4,,,,,,,exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Buffer (samedi 16h-17h)
+2026-12-20,10:00,Les résolutions,motivation,question,21.1,,,,,,,"exploration 14-20/12 ; programmee sur Buffer ; heure choisie d'apres Metricool (10h, week-end) et Buffer (dimanche matin)"
