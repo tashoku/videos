@@ -30,3 +30,10 @@
 | Dim 27 | 09:00 | motivation | Ton bilan 2026 | Buffer : dimanche 9 h = meilleur créneau global ; Metricool : dimanche 10 h n°1 (testé le 20/12) | Aucun chiffre |
 
 À savoir : une seule vidéo par heure, donc des pistes et pas des conclusions. Les études d'horaires (Buffer, Metricool) sont des moyennes générales, pas celles de ce compte. Les semaines de Noël peuvent changer les habitudes de visionnage : on n'a pas de données propres à cette période. 10:00 n'est reprise qu'une fois (jeu. 24) pour pouvoir comparer avec le 20/12.
+
+## Vérification du lot (19/12)
+- 7 publications programmées sur Buffer (lun 18:00, mar 07:30, mer 20:00, jeu 10:00, ven 21:30, sam 13:30, dim 09:00), bonnes légendes, label IA coché, chaîne rexonaa18 connectée. Les 2 publications du lot précédent (sam. 19 à 16:30, dim. 20 à 10:00) sont toujours programmées : 9 sur 10 créneaux utilisés.
+- 7 vidéos rendues « AVEC DAX » (21 à 27 s) ; coût d'alignement de 0,02 à 0,35 (limite 0,6) ; images contrôlées, son non écouté. La vidéo 5 (« Si… alors… ») dure 26,7 s, un peu plus que les autres.
+- Voix : 7 générations, une par vidéo, 1 538 crédits ElevenLabs (solde avant : 30 351).
+- Vidéos attachées avec l'URL raw (`create_post`) : ne pas déplacer ni renommer `lot_2026-12-21/*.mp4` avant le 27/12.
+- Rendre les vidéos une par une : deux rendus en parallèle se sont cassés mutuellement (fichier temporaire commun). Corrigé en les relançant à la suite, sans nouvelle voix.
