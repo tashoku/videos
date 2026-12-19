@@ -19,6 +19,7 @@ Les identifiants (organisation, chaîne) sont déjà dans ce fichier : ne pas ch
 puis appeler `RefreshMcpTools` (serveur `Buffer` ; l'outil se charge avec `ToolSearch` si besoin) et recommencer le chargement. Si c'est encore introuvable, suivre le cas
 « outils Buffer introuvables » de l'étape 0.3.
 1. Dépôt : `mcp__claude-code-remote__add_repo` (owner `tashoku`, repo `videos`, access `push`), cloner comme indiqué, puis `register_repo_root`.
+   Si l'outil `add_repo` est absent de la session, le dépôt est déjà cloné dans le dossier de travail (`/home/claude/videos`, accès GitHub limité à `tashoku/videos`) : continuer avec celui-ci.
 2. `bash engine/setup.sh` (installe les dépendances et télécharge le modèle de reconnaissance vocale depuis GitHub).
 3. Charger avec ToolSearch les schémas ElevenLabs (`creative_list_voices`, `creative_generate_speech`, `creative_get_generations`) ; Buffer est déjà chargé à l'étape 0.0.
    **Si les outils Buffer sont introuvables dans cette session** (connecteur non rattaché à la tâche programmée), ne programme rien ailleurs : fais le bilan, les scripts, les voix et le rendu, pousse le lot, puis dis en tête du résumé que le connecteur Buffer doit être ajouté à la tâche (réglages de la tâche programmée), avec la liste des vidéos à programmer.
@@ -94,6 +95,7 @@ texte qui déborde du cadre, chevauchement, carte vide. Corriger le `lot.py` pui
 
 ## 4. Rendu
 `python3 engine/render_dax.py lot_AAAA-MM-JJ/lot.py N /tmp/voix_N.mp3` → écrit `lot_AAAA-MM-JJ/N.mp4` (1080×1920, 30 i/s, environ 20 à 25 s, ≈ −12 LUFS) avec la musique de Dax J (extrait de l'étape 0.7).
+**Rendre les vidéos une par une, jamais en parallèle** : `gen.py` et `remix.py` écrivent tous deux dans `/tmp/_gen_voice.wav`, deux rendus simultanés se cassent mutuellement (« Format not recognised »). Compter environ 1 à 1,5 min par vidéo.
 Le script rend d'abord la vidéo avec `engine/gen.py` (≈ 1 min 30), puis refait seulement le mixage audio avec l'extrait (≈ 10 s, l'image n'est pas re-rendue) et affiche « AVEC DAX » ou « SANS DAX ».
 « SANS DAX » = la vidéo est gardée avec l'ancienne musique synthétique (extrait absent ou remix en échec) : le signaler dans le résumé. (`python3 engine/gen.py …` seul reste possible pour un rendu sans Dax.)
 Si le script affiche « alignement impossible avec des silences de 0.20 s : on essaie plus court », c'est normal (voix intense, phrases serrées) : il réessaie seul avec des silences plus courts, sans nouvelle voix.
