@@ -31,3 +31,9 @@
 | Dim 3 | 12:00 | argent / psychologie | Maintenant ou plus tard | Buffer : dimanche 12 h-13 h ; Metricool : dimanche 12 h n°2 | Thaler, 1981 : 15 $ ≈ 20 $ en un mois ≈ 100 $ en dix ans |
 
 À savoir : une seule vidéo par heure, donc des pistes et pas des conclusions. Les études d'horaires (Buffer, Metricool, Swello) sont des moyennes générales, pas celles de ce compte ; l'outil Metricool du compte donne 10 h et 18 h en tête, ce que nos 10:00 n'ont pas confirmé. La semaine du 31/12 et du 1/01 est atypique (fêtes) : on n'a aucune donnée propre à cette période. Les vidéos 3 et 6 sont des calculs sur des exemples chiffrés, pas des conseils d'achat.
+
+## Vérification du lot (26/12)
+- **Buffer** : 7 publications programmées sur rexonaa18 (chaîne connectée, isDisconnected false), automatique, label IA coché. Heures vérifiées dans list_posts (UTC → Paris) : lun 28 18:00, mar 29 07:30, mer 30 19:00, jeu 31 11:00, ven 1 20:30, sam 2 17:00, dim 3 12:00. Légendes conformes à plan.md ; mention « Conseils généraux, pas un avis financier » sur les vidéos 3, 6 et 7. Au total 9 publications en attente (2 du lot du 21/12 : sam 26 à 13:30 et dim 27 à 09:00).
+- **Vidéos** : 1080×1920, 30 fps, musique Dax J sur les 7 (« AVEC DAX »). Durées / coût d'alignement : 1 = 21,8 s / 0,16 ; 2 = 22,0 s / 0,25 ; 3 = 18,3 s / 0,16 ; 4 = 24,1 s / 0,07 ; 5 = 25,0 s / 0,11 ; 6 = 21,2 s / 0,14 ; 7 = 24,9 s / 0,16. Adresses brutes GitHub : HTTP 200 pour les 7. Images contrôlées, son non écouté.
+- **ElevenLabs** : 1 522 crédits utilisés (203, 220, 190, 230, 241, 204, 234), une seule prise par vidéo ; 27 007 restants sur 32 691.
+- **À ne pas faire** : ne pas déplacer ni renommer lot_2026-12-28/*.mp4 avant le 3/01 (Buffer lit ces fichiers à l'heure de publication), ni lot_2026-12-21/6.mp4 et 7.mp4 avant le 27/12.
